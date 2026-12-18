@@ -17,7 +17,7 @@ import (
 const version = "1.0.0"
 
 func usage() {
-	fmt.Fprint(os.Stderr, `pqe - post-quantum readiness for websites
+	fmt.Fprint(os.Stderr, `pqe - the Qready command-line tool: post-quantum readiness for websites
 
 Usage:
   pqe check [-json] [-timeout 10s] host[:port] ...

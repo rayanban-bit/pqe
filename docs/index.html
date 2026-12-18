@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pqe: post-quantum readiness check</title>
-<meta name="description" content="Paste your TLS server config or source code and get the exact changes needed for post-quantum (ML-KEM) security. Runs entirely in your browser.">
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
-  textarea { width: 100%; height: 14rem; font-family: ui-monospace, monospace; font-size: 13px; box-sizing: border-box; }
-  pre { background: #f4f4f4; padding: .75rem; overflow-x: auto; font-size: 13px; }
-  .block { color: #b00020; } .warn { color: #8a5a00; } .ok { color: #1b6e20; }
-  li { margin-bottom: .6rem; }
-  code { font-size: 13px; }
-  @media (prefers-color-scheme: dark) { body { background: #111; color: #ddd; } pre { background: #222; } .block { color: #ff6b6b; } .warn { color: #e0b050; } .ok { color: #7bd47f; } }
-</style>
+<title>Qready: post-quantum readiness for your website</title>
+<meta name="description" content="Qready checks your TLS config and code for post-quantum (ML-KEM) readiness and writes the fix. Runs entirely in your browser.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>pqe</h1>
-<p>Make your website and code post-quantum ready. Paste a server config or some source code, and pqe tells you exactly what blocks post-quantum security and what to change. Everything runs in your browser: nothing you paste is uploaded.</p>
+<header class="site-header">
+  <div class="wrap">
+    <h1 class="site-title"><a href="./">Qready</a></h1>
+    <p class="tagline">Post-quantum readiness for your website, in minutes.</p>
+    <nav>
+      <a href="#config">Config fixer</a>
+      <a href="#scan">Code scanner</a>
+      <a href="#live">Live check</a>
+      <a href="#why">Why</a>
+      <a href="https://github.com/rayanban-bit/pqe">GitHub</a>
+    </nav>
+  </div>
+</header>
 
-<h2>1. Check a TLS server config</h2>
-<p>Finds what stops your server from using hybrid post-quantum key exchange (<code>X25519MLKEM768</code>, the default in Chrome, Firefox and Safari) and writes the fixed config.</p>
+<div class="wrap layout">
+<main>
+<article class="post">
+  <h2>Is your site ready for quantum computers?</h2>
+  <p class="meta">Free and open source · Nothing you paste leaves your browser</p>
+  <p>Paste a server config or some source code. Qready tells you exactly what blocks post-quantum security and what to change.</p>
+</article>
+
+<article class="post" id="config">
+  <h2>1. Check a TLS server config</h2>
+  <p>Finds what stops your server from using hybrid post-quantum key exchange (<code>X25519MLKEM768</code>, the default in Chrome, Firefox and Safari) and writes the fixed config.</p>
 <label>Stack:
   <select id="stack">
     <option value="auto">Detect automatically</option>
@@ -37,24 +49,48 @@
 <p><textarea id="cfg" spellcheck="false" placeholder="Paste nginx.conf, a Caddyfile, haproxy.cfg, your Node or Go TLS setup... Add the output of `openssl version` or `nginx -V` to check your OpenSSL too."></textarea></p>
 <button id="cfgRun" type="button">Check config</button>
 <div id="cfgOut" aria-live="polite"></div>
+</article>
 
-<h2>2. Scan source code</h2>
-<p>Flags RSA, ECDSA, ECDH, Ed25519, RSA/EC-signed JWTs and classical-only crypto libraries, and names the post-quantum replacement (ML-KEM for key exchange, ML-DSA for signatures). Works on any language, or a package.json / requirements.txt.</p>
+<article class="post" id="scan">
+  <h2>2. Scan source code</h2>
+  <p>Flags RSA, ECDSA, ECDH, Ed25519, RSA/EC-signed JWTs and classical-only crypto libraries, and names the post-quantum replacement (ML-KEM for key exchange, ML-DSA for signatures). Works on any language, or a package.json / requirements.txt.</p>
 <button id="codeExample" type="button">Load example</button>
 <p><textarea id="code" spellcheck="false" placeholder="Paste source code or a dependency file..."></textarea></p>
 <button id="codeRun" type="button">Scan code</button>
 <div id="codeOut" aria-live="polite"></div>
+</article>
 
-<h2>3. Check a live site</h2>
-<p>A browser page can't see which key exchange a server negotiates, so the live check is a small command-line tool in the same repo. It connects to the site and tells you whether it agreed to <code>X25519MLKEM768</code>.</p>
+<article class="post" id="live">
+  <h2>3. Check a live site</h2>
+  <p>A browser page can't see which key exchange a server negotiates, so the live check is a small command-line tool. It connects to the site and tells you whether it agreed to <code>X25519MLKEM768</code>.</p>
 <pre>go install github.com/rayanban-bit/pqe/cmd/pqe@latest
 pqe check example.com github.com:443</pre>
-<p>No Go? With OpenSSL 3.5 or later: <code>openssl s_client -groups X25519MLKEM768 -connect example.com:443 &lt;/dev/null</code> succeeds only if the site supports it.</p>
+  <p>No Go? With OpenSSL 3.5 or later: <code>openssl s_client -groups X25519MLKEM768 -connect example.com:443 &lt;/dev/null</code> succeeds only if the site supports it.</p>
+</article>
 
-<h2>Why this matters</h2>
-<p>Traffic recorded today can be decrypted once a large quantum computer exists ("harvest now, decrypt later"). Hybrid ML-KEM key exchange (NIST FIPS 203) closes that gap now, and is usually a one-line config change once your TLS library is recent enough. Signatures (RSA, ECDSA) can move later to ML-DSA (FIPS 204).</p>
+<article class="post" id="why">
+  <h2>Why this matters</h2>
+  <p>Traffic recorded today can be decrypted once a large quantum computer exists ("harvest now, decrypt later"). Hybrid ML-KEM key exchange (NIST FIPS 203) closes that gap now, and is usually a one-line config change once your TLS library is recent enough. Signatures (RSA, ECDSA) can move later to ML-DSA (FIPS 204).</p>
+</article>
+</main>
 
-<p><small><a href="https://github.com/rayanban-bit/pqe">Source on GitHub</a> · MIT licence · pqe <span id="ver"></span></small></p>
+<aside class="sidebar">
+  <section>
+    <h3>About</h3>
+    <p>Qready helps developers move their websites to post-quantum cryptography without a consultant.</p>
+  </section>
+  <section>
+    <h3>Supports</h3>
+    <ul><li>nginx</li><li>Apache httpd</li><li>Caddy</li><li>HAProxy</li><li>Traefik</li><li>Node.js</li><li>Go</li></ul>
+  </section>
+  <section>
+    <h3>Links</h3>
+    <ul><li><a href="https://github.com/rayanban-bit/pqe">Source code</a></li><li><a href="https://github.com/rayanban-bit/pqe#readme">Documentation</a></li></ul>
+  </section>
+</aside>
+</div>
+
+<footer class="site-footer"><div class="wrap">Qready <span id="ver"></span> · MIT licence · Made by Rayane</div></footer>
 
 <script src="pqe.js"></script>
 <script>

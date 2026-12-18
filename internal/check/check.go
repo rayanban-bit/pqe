@@ -91,7 +91,7 @@ func Host(host string, o Options) Result {
 	if st2.Version < tls.VersionTLS13 {
 		r.Advice = "Server is capped below TLS 1.3. Enable TLS 1.3, then add X25519MLKEM768 to its group list."
 	} else {
-		r.Advice = "Server speaks TLS 1.3 but refuses X25519MLKEM768. Upgrade its TLS library (OpenSSL 3.5+, Go 1.24+) and make sure any curve/group list includes X25519MLKEM768. Paste the config at https://rayanban-bit.github.io/pqe/ for the exact fix."
+		r.Advice = "Server speaks TLS 1.3 but refuses X25519MLKEM768. Upgrade its TLS library (OpenSSL 3.5+, Go 1.24+) and make sure any curve/group list includes X25519MLKEM768. Paste the config into Qready at https://rayanban-bit.github.io/pqe/ for the exact fix."
 	}
 	return r
 }
