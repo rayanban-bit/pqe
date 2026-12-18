@@ -1,0 +1,4 @@
+/pqe
+/dist/
+*.exe
+node_modules/
